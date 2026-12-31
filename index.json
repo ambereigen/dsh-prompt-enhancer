@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "title": {
+    "en": "ambereigen DSH plugins",
+    "zh": "ambereigen DSH 插件"
+  },
+  "description": {
+    "en": "Community plugins for the DeepSeek Harness by ambereigen.",
+    "zh": "ambereigen 的 DeepSeek Harness 社区插件。"
+  },
+  "metadata": {
+    "categories": {
+      "productivity": {
+        "title": {
+          "en": "Productivity",
+          "zh": "效率"
+        }
+      }
+    },
+    "labels": {},
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "@ambereigen/dsh-prompt-enhancer",
+      "title": {
+        "en": "Prompt Enhancer",
+        "zh": "提示词增强"
+      },
+      "description": {
+        "en": "One-click prompt enhancement in the DSH composer: rewrites your draft with recent conversation into a clear, structured instruction.",
+        "zh": "在 DSH 输入框一键增强提示词：结合最近对话，把草稿改写成结构清晰的指令。"
+      },
+      "author": "ambereigen",
+      "homepage": "https://github.com/ambereigen/dsh-prompt-enhancer",
+      "repository": {
+        "url": "https://github.com/ambereigen/dsh-prompt-enhancer"
+      },
+      "metadata": {
+        "category": "productivity",
+        "keywords": [
+          "prompt",
+          "enhance",
+          "composer",
+          "dsh-plugin"
+        ],
+        "labels": [],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798729083,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ambereigen/dsh-prompt-enhancer.git",
+            "commit": "a29803e125208c2e6669e858830137ac80441622"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.1"
+          }
+        }
+      ]
+    }
+  ]
+}

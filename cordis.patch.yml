@@ -1,0 +1,3 @@
+- insert:
+    - id: '@ambereigen/dsh-prompt-enhancer:enhance'
+      name: '@ambereigen/dsh-prompt-enhancer'

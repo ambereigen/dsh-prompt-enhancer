@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Prompt Enhancer",
+    "description": "One-click prompt enhancement in the DSH composer: rewrites your draft together with recent conversation into a clear, structured instruction.",
+    "detail": "docs/DETAIL.md"
+  }
+}

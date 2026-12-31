@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "提示词增强",
+    "description": "在 DSH 输入框一键增强提示词：结合最近对话，把草稿改写成结构清晰、更易被模型准确执行的指令。",
+    "detail": "docs/DETAIL.md"
+  }
+}

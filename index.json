@@ -53,7 +53,7 @@
           "publishTimestamp": 1798729083,
           "source": {
             "type": "git",
-            "url": "https://github.com/ambereigen/dsh-prompt-enhancer.git",
+            "url": "https://ghproxy.net/https://github.com/ambereigen/dsh-prompt-enhancer.git",
             "commit": "a29803e125208c2e6669e858830137ac80441622"
           },
           "engines": {

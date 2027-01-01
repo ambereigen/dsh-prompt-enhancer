@@ -19,6 +19,24 @@ window.__ModuleLoader__.load({
 
     const PACKAGE = '@ambereigen/dsh-prompt-enhancer'
 
+    /** Locale namespace under which the enhance control registers its labels. */
+    const NS = 'dsh-prompt-enhancer'
+
+    /**
+     * Button-label dictionaries for the two baseline locales only (zh / en);
+     * other languages are intentionally left unmapped.
+     */
+    const DICT = {
+      zh: {
+        enhance: '增强',
+        enhancing: '增强中…',
+      },
+      en: {
+        enhance: 'Enhance',
+        enhancing: 'Enhancing…',
+      },
+    }
+
     /** Pass-through codec: the enhanced prompt is a plain string. */
     function stringCodec() {
       return { mode: 'strict', typeSymbol: 'string', create: () => ({ parse: value => value }) }
@@ -104,6 +122,9 @@ window.__ModuleLoader__.load({
       const empty = draft.trim().length === 0
       // `enhance` is supplied through the slot's `inject`; see registerUi.
       const run = props.enhance
+      // `t` is the namespace-bound translate function; it reads the active
+      // locale at call time and the slot re-renders on locale change.
+      const t = props.t
 
       const onClick = React.useCallback(async () => {
         if (empty || busy) return
@@ -140,7 +161,7 @@ window.__ModuleLoader__.load({
           onClick,
         },
           h(SparkIcon),
-          h('span', null, busy ? '增强中…' : '增强'),
+          h('span', null, busy ? t('enhancing') : t('enhance')),
         ),
         notice
           ? h('span', {
@@ -154,7 +175,7 @@ window.__ModuleLoader__.load({
      * Register the control and build the Remote call.
      * @param gatedCtx - context that holds `remote:promptEnhance`, `slots` and `effect`.
      */
-    function registerUi(gatedCtx) {
+    function registerUi(gatedCtx, t) {
       const namespace = gatedCtx.get('remote:promptEnhance')
 
       /** Call the Host and unwrap its `{ ok, value }` envelope. */
@@ -174,15 +195,18 @@ window.__ModuleLoader__.load({
         name: 'conversation.input.right',
         id: 'prompt-enhancer',
         order: 10,
-        inject: () => ({ enhance }),
+        locale: NS,
+        inject: () => ({ enhance, t }),
       }, EnhanceControl))
     }
 
     return {
-      inject: ['remote', 'slots'],
+      inject: ['remote', 'slots', 'locale'],
       async apply(ctx) {
+        ctx.effect(() => ctx.locale.register(NS, DICT), 'dsh-prompt-enhancer: dictionaries')
+        const t = ctx.locale.bind(NS)
         const unmountRemote = await ctx.remote.$mount(REMOTE)
-        const ui = ctx.inject(['remote:promptEnhance', 'slots'], registerUi)
+        const ui = ctx.inject(['remote:promptEnhance', 'slots'], (gatedCtx) => registerUi(gatedCtx, t))
         try {
           await ui
         } catch (error) {

@@ -49,6 +49,18 @@
       },
       "versions": [
         {
+          "version": "1.0.1",
+          "publishTimestamp": 1798768416,
+          "source": {
+            "type": "git",
+            "url": "https://ghproxy.net/github.com/ambereigen/dsh-prompt-enhancer.git",
+            "commit": "cb44c40c5f14d509de1d4a6bf2925f99e783b711"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.1"
+          }
+        },
+        {
           "version": "1.0.0",
           "publishTimestamp": 1798729083,
           "source": {
